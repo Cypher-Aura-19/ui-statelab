@@ -6,9 +6,13 @@
 
 import { createServer, type InlineConfig, type PluginOption } from 'vite'
 import type { IncomingMessage, ServerResponse } from 'node:http'
+import { resolve, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import detect from 'detect-port'
 import openBrowser from 'open'
 import type { StatelabConfig } from '@statelab/shared'
+
+const __dirname = dirname(fileURLToPath(import.meta.url))
 
 export interface DevServerOptions {
   port: number
@@ -26,9 +30,12 @@ export async function startDevServer(options: DevServerOptions) {
     console.log(`  Port ${port} in use, using ${resolvedPort}`)
   }
 
+  // Point to the dashboard package as the Vite root
+  const dashboardRoot = resolve(__dirname, '../../dashboard')
+
   // Build Vite config programmatically
   const viteConfig: InlineConfig = {
-    root: new URL('../dashboard-dist', import.meta.url).pathname,
+    root: dashboardRoot,
     server: {
       port: resolvedPort,
       host,
