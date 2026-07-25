@@ -6,8 +6,10 @@
 
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { bundleRequire } from 'bundle-require'
+
 import { type StatelabConfig, DEFAULTS, configSchema } from '@statelab/shared'
+import { bundleRequire } from 'bundle-require'
+
 
 const CONFIG_PRIORITY = [
   'statelab.config.ts',
@@ -67,8 +69,8 @@ async function loadSingleConfig(
       filepath: filePath,
     })
 
-    const mod = result.mod
-    const rawConfig = mod.default ?? mod.config ?? {}
+    const mod = result.mod as Record<string, unknown>
+    const rawConfig: unknown = mod.default ?? mod.config ?? {}
 
     if (!rawConfig || typeof rawConfig !== 'object') {
       console.warn(
@@ -92,7 +94,7 @@ async function loadSingleConfig(
 
     return {
       path: filePath,
-      config: parsed.data as Partial<StatelabConfig>,
+      config: parsed.data as unknown as Partial<StatelabConfig>,
     }
   } catch (err) {
     if (

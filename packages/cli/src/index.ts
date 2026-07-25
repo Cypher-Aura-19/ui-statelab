@@ -6,8 +6,10 @@
  * StateLab CLI entry point — `statelab dev` starts the dev server.
  */
 
-import { cac } from 'cac'
 import { VERSION, DEFAULTS } from '@statelab/shared'
+import { cac } from 'cac'
+
+
 import { loadConfig } from './config.js'
 import { startDevServer } from './dev-server.js'
 
@@ -30,9 +32,12 @@ cli
   })
   .action(async (options: Record<string, unknown>) => {
     const port = Number(options.port) || DEFAULTS.port
-    const host = String(options.host || 'localhost')
+    const host = typeof options.host === 'string' ? options.host : 'localhost'
     const shouldOpen = options.open !== false
-    const configPath = String(options.config || 'statelab.config.ts')
+    const configPath =
+      typeof options.config === 'string'
+        ? options.config
+        : 'statelab.config.ts'
 
     console.log(`\n  StateLab v${VERSION} — starting dev server...\n`)
 

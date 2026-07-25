@@ -1,5 +1,10 @@
-import { useState, useCallback } from 'react'
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
+import { useCallback, useState } from 'react'
+import {
+  Panel,
+  PanelGroup,
+  PanelResizeHandle,
+} from 'react-resizable-panels'
+
 import { HeaderBar } from './components/HeaderBar.js'
 
 export function App() {

@@ -4,13 +4,19 @@
  * Starts a Vite dev server programmatically for the StateLab dashboard.
  */
 
-import { createServer, type InlineConfig, type PluginOption } from 'vite'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import type { StatelabConfig } from '@statelab/shared'
 import detect from 'detect-port'
 import openBrowser from 'open'
-import type { StatelabConfig } from '@statelab/shared'
+import {
+  createServer,
+  type InlineConfig,
+  type PluginOption,
+} from 'vite'
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 
@@ -65,10 +71,9 @@ export async function startDevServer(options: DevServerOptions) {
   }
 
   // Graceful shutdown
-  const shutdown = async () => {
+  function shutdown() {
     console.log('\n  Shutting down...')
-    await server.close()
-    process.exit(0)
+    server.close().then(() => process.exit(0)).catch(() => process.exit(1))
   }
 
   process.on('SIGINT', shutdown)
@@ -81,7 +86,7 @@ function dashboardPlugin(): PluginOption {
   return {
     name: 'statelab:dashboard',
     configureServer() {
-      // Placeholder — will serve dashboard HTML in Sprint 1.4
+      // Placeholder — will serve dashboard HTML later
     },
   }
 }
