@@ -1,6 +1,7 @@
 {
   "name": "statelab",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@11.12.0",
   "engines": {
     "node": ">=18.17.0"
