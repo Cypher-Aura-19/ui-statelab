@@ -4,6 +4,27 @@
  * Shared types, constants, and utilities for StateLab.
  */
 
+import { z } from 'zod'
+
+// ── Zod Schema ────────────────────────────────────────────────────────
+
+const viewportSchema = z.object({
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+})
+
+export const configSchema = z.object({
+  include: z.array(z.string()).optional(),
+  exclude: z.array(z.string()).optional(),
+  port: z.number().int().min(1).max(65535).optional(),
+  scenarioDir: z.string().optional(),
+  screenshotDir: z.string().optional(),
+  viewports: z.record(viewportSchema).optional(),
+  vite: z.record(z.unknown()).optional(),
+})
+
+// ── Types ──────────────────────────────────────────────────────────────
+
 export interface StatelabConfig {
   /** Glob patterns to find component files */
   include: string[]
@@ -21,6 +42,8 @@ export interface StatelabConfig {
   vite: Record<string, unknown>
 }
 
+// ── Defaults ────────────────────────────────────────────────────────────
+
 export const DEFAULTS: StatelabConfig = {
   include: ['src/**/*.{tsx,jsx}'],
   exclude: ['**/*.test.*', '**/*.spec.*', '**/node_modules/**'],
@@ -34,6 +57,8 @@ export const DEFAULTS: StatelabConfig = {
   },
   vite: {},
 }
+
+// ── Helpers ──────────────────────────────────────────────────────────────
 
 export function defineConfig(
   config: Partial<StatelabConfig>,
